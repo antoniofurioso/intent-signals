@@ -1,0 +1,182 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# Intent Radar — Central Configuration
+# ══════════════════════════════════════════════════════════════════════════════
+# Edit this file to tune what gets scraped and scored.
+# All scrapers and the orchestrator read from here.
+# ══════════════════════════════════════════════════════════════════════════════
+
+# ── Your services ──────────────────────────────────────────────────────────────
+services:
+  configurathor:
+    name: "ConfiguraThor"
+    url: "https://configurathor.com"
+    description: "Custom 3D product configurators for e-commerce (Shopify, WooCommerce)"
+    icp:
+      industries: ["furniture", "fashion", "lighting", "custom products", "ecommerce", "retail"]
+      company_size: "SMB (5-500 employees)"
+      platforms: ["Shopify", "WooCommerce", "Magento"]
+      pain_points:
+        - "High cart abandonment on customizable products"
+        - "Sales team spending hours on visualization requests"
+        - "Customers can't see premium option differences"
+        - "Generic SaaS configurators not customizable enough"
+        - "Agency builds too expensive or too slow"
+      competitors: ["Zakeke", "Salsita", "Angle3D", "Threekit", "Customily", "Vectary", "Kitkonfigurator"]
+      budget_signal: ">€5,000 project or >€300/month SaaS spend"
+
+  plg:
+    name: "PLG / Distribution Consulting"
+    url: "https://antoniofurioso.com/distribution-plg"
+    description: "90-day advisory & fractional engagement for early-stage SaaS founders"
+    icp:
+      industries: ["SaaS", "B2B software", "developer tools", "productivity", "fintech"]
+      company_size: "Early-stage (seed to Series A, 2-30 employees)"
+      roles: ["Founder", "CEO", "CPO", "Co-founder"]
+      pain_points:
+        - "Struggling to get first 100 paying customers"
+        - "Dependent on warm intros for growth"
+        - "Poor activation rate / users not sticking"
+        - "Unclear distribution strategy"
+        - "Product built but no system for customer acquisition"
+        - "Messaging focused on features not outcomes"
+      signal_roles: ["Head of Growth", "VP Growth", "Growth PM", "Fractional CMO"]
+      price_range: "€1,500-3,500/month (90-day sprints)"
+
+# ── Reddit configuration ────────────────────────────────────────────────────────
+reddit:
+  time_filter: "day"   # day | week | month
+  max_results_per_query: 20
+
+  subreddits_configurathor:
+    - ecommerce
+    - shopify
+    - WooCommerce
+    - entrepreneur
+    - smallbusiness
+    - ecommercesolutions
+    - Entrepreneur
+    - AskMarketing
+
+  subreddits_plg:
+    - SaaS
+    - startups
+    - entrepreneur
+    - EntrepreneurRideAlong
+    - indiehackers
+    - growthhacking
+    - ProductManagement
+    - microsaas
+
+  search_queries:
+    # ConfiguraThor
+    - '"product configurator" ecommerce'
+    - '"3d configurator" (shopify OR woocommerce)'
+    - '(zakeke OR threekit OR customily OR salsita) alternative'
+    - '"product customizer" (shopify OR woocommerce OR ecommerce)'
+    - '"3d product viewer" ecommerce'
+    - '"ar try-on" OR "virtual try-on" ecommerce'
+    # PLG / Distribution
+    - '"product-led growth" (help OR consultant OR advisor OR strategy)'
+    - '"activation rate" (improve OR low OR struggling OR optimize)'
+    - '"distribution strategy" saas'
+    - '"onboarding optimization" saas'
+    - '(freemium OR "free trial") (strategy OR conversion) saas'
+    - '"first 100 customers" saas'
+    - 'saas "no customers" OR "struggling with growth"'
+
+# ── Upwork RSS queries ──────────────────────────────────────────────────────────
+upwork:
+  queries:
+    # ConfiguraThor
+    - "3d product configurator"
+    - "product configurator ecommerce"
+    - "3d visualization ecommerce"
+    - "shopify 3d configurator"
+    - "woocommerce product customizer"
+    - "webgl ecommerce developer"
+    - "zakeke alternative"
+    - "product customizer shopify"
+    # PLG / Distribution
+    - "product-led growth consultant"
+    - "saas growth strategy"
+    - "fractional head of growth"
+    - "distribution strategy saas"
+    - "onboarding optimization saas"
+    - "plg advisor"
+
+# ── Indeed RSS queries ──────────────────────────────────────────────────────────
+indeed:
+  queries:
+    # ConfiguraThor: companies hiring = need the capability (might outsource)
+    - "3D product configurator"
+    - "product configurator developer"
+    - "ecommerce 3D visualization"
+    - "WebGL ecommerce developer"
+    - "Shopify 3D developer"
+    # PLG: companies hiring = need growth strategy help
+    - "product-led growth manager"
+    - "head of growth SaaS"
+    - "fractional growth consultant"
+    - "SaaS distribution strategy"
+    - "growth product manager PLG"
+
+# ── Freelancer.com queries ──────────────────────────────────────────────────────
+freelance:
+  queries:
+    # ConfiguraThor
+    - "3d product configurator"
+    - "product configurator ecommerce"
+    - "shopify 3d configurator"
+    - "3d visualization ecommerce"
+    - "webgl product viewer"
+    - "product customizer shopify"
+    # PLG / Distribution
+    - "product led growth"
+    - "saas growth strategy"
+    - "saas distribution consultant"
+    - "onboarding optimization saas"
+
+# ── LinkedIn browser automation queries ────────────────────────────────────────
+linkedin:
+  job_queries:
+    configurathor:
+      - "3D product configurator"
+      - "product configurator ecommerce"
+      - "3D visualization ecommerce"
+      - "WebGL developer ecommerce"
+    plg:
+      - "product-led growth"
+      - "head of growth SaaS"
+      - "fractional growth consultant"
+      - "distribution strategy SaaS"
+
+  post_queries:
+    configurathor:
+      - '"product configurator"'
+      - '"3d configurator" ecommerce'
+      - 'zakeke OR threekit OR customily alternative'
+    plg:
+      - '"product-led growth" struggling'
+      - '"distribution strategy" saas'
+      - '"activation rate" saas help'
+      - '"first customers" saas founder'
+
+# ── Scoring thresholds ──────────────────────────────────────────────────────────
+scoring:
+  min_score_for_sheet: 40    # Below this → not pushed to Google Sheet
+  min_score_for_alert: 70    # Above this → Slack hot-lead alert
+  urgency_thresholds:
+    now: 75     # Score ≥ 75 → "buy now" urgency
+    soon: 50    # Score 50-74 → "evaluating" urgency
+    exploring: 40  # Score 40-49 → "researching"
+
+# ── Output ──────────────────────────────────────────────────────────────────────
+output:
+  google_sheet_name: "Intent Radar"
+  csv_backup: true
+  results_dir: "results/"
+
+# ── Schedule ────────────────────────────────────────────────────────────────────
+schedule:
+  cron: "0 8 * * *"    # Every day at 8:00 AM (local time)
+  timezone: "local"    # Uses system timezone

@@ -1,0 +1,41 @@
+{
+  "last_updated": "2026-03-24",
+  "sources": {
+    "workingnomads": [
+      "https://www.workingnomads.com/jobs?tag=product,growth&location=europe,north-america&positionType=contract,part-time&sort=date&postedDate=7"
+    ],
+    "upwork": [
+      "https://www.upwork.com/nx/search/jobs/?proposals=0-4,5-9,10-14,15-19&q=NOT%20%28VA%20OR%20production%20OR%20Assistant%20OR%20Social%29%20AND%20title%3A%28%22Technical%20Product%20Manager%22%20%22TPM%22%20%22Technical%20PM%22%20%22MVP%20Strategy%22%20%22Product%20Roadmap%22%20%22Technical%20Requirements%22%29",
+      "https://www.upwork.com/nx/search/jobs/?q=NOT%20%28configuration%29%20AND%20%22product%20configurator%22",
+      "https://www.upwork.com/nx/search/jobs/?q=%223D%20configurator%22%20OR%20%223D%20product%20configurator%22%20OR%20%22Zakeke%22%20OR%20%22Vectary%22%20OR%20%22Angle3D%22%20OR%20%22Kicflip%22%20OR%20%22VividWorks%22%20OR%20%22Salsita%22",
+      "https://www.upwork.com/nx/search/jobs/?location=Africa,Americas,Europe,Oceania&proposals=0-4,5-9,10-14,15-19&q=%28%22Product%20Strategist%22%20OR%20%22GTM%22%20OR%20%22Go-to-Market%22%20OR%20%22Fractional%20PM%22%20OR%20%22Startup%20Strategy%22%20OR%20%22Product%20Market%20Fit%22%29%20-Marketing%20-SEO%20-Agency",
+      "https://www.upwork.com/nx/search/jobs/?q=%28%22augmented%20reality%22%20OR%20%22webar%22%20OR%20%22Web%20AR%22%20OR%20%22web-ar%22%20OR%20%22web-based%20augmented%20reality%22%20OR%20%22web%20augmented%20reality%22%20OR%20%22web%20based%20augmented%20reality%22%29"
+    ],
+    "indeed": [
+      "https://www.indeed.com/jobs?q=fractional+product+manager&l=remote&sort=date&sc=0kf%3Aattr%284HKF7%7C75GKK%7CNJXCK%252COR%29%3B&from=searchOnDesktopSerp&vjk=7623623bab1dfea7",
+      "https://www.indeed.com/jobs?q=growth+position&l=remote&sort=date",
+      "https://www.indeed.com/jobs?q=product+manager&l=remote&sort=date"
+    ],
+    "linkedin": [
+      "https://www.linkedin.com/jobs/search/?f_WT=2&f_TPR=r86400&geoId=100506914&keywords=%22product%20manager%22&sortBy=DD",
+      "https://www.linkedin.com/jobs/search/?f_WT=2&f_TPR=r86400&geoId=100506914&keywords=%22growth%20marketing%20manager%22&sortBy=DD",
+      "https://www.linkedin.com/jobs/search/?f_WT=2&f_TPR=r86400&geoId=100506914&keywords=%22head%20of%20growth%22&sortBy=DD",
+      "https://www.linkedin.com/jobs/search/?f_WT=2&f_TPR=r86400&geoId=100506914&keywords=%22product%20strategist%22&sortBy=DD",
+      "https://www.linkedin.com/jobs/search/?f_WT=2&f_TPR=r86400&geoId=100506914&keywords=%22growth%20lead%22&sortBy=DD",
+      "https://www.linkedin.com/jobs/search/?f_WT=2&f_TPR=r86400&geoId=100506914&keywords=%22growth%20product%20manager%22&sortBy=DD",
+      "https://www.linkedin.com/jobs/search/?f_WT=2&f_TPR=r86400&geoId=100506914&keywords=%22growth%20marketing%20lead%22&sortBy=DD",
+      "https://www.linkedin.com/jobs/search/?f_WT=2&f_TPR=r86400&geoId=100506914&keywords=%22product%20marketing%20manager%22&sortBy=DD",
+      "https://www.linkedin.com/jobs/search/?f_WT=2&f_TPR=r86400&geoId=100506914&keywords=%22product%20owner%22&sortBy=DD",
+      "https://www.linkedin.com/jobs/search/?f_WT=2&f_TPR=r86400&geoId=100506914&keywords=%22product%20manager%22&sortBy=DD"
+    ]
+  },
+  "notes": {
+    "linkedin_geo": "geoId=100506914 = Europe (confirmed). f_TPR=r86400 = last 24h. f_WT=2 = remote. sortBy=DD = most recent first.",
+    "indeed_extra": "Also search 'growth position' and 'product manager' on Indeed per user instructions.",
+    "priority": "Last 24h postings, remote, contractor/part-time/full-time contractor, no traveling.",
+    "offerings": [
+      "antoniofurioso.com/distribution-plg — PLG/distribution advisory, fractional PM",
+      "configurathor.com — 3D product configurator SaaS"
+    ]
+  }
+}

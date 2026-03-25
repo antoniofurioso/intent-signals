@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intent Signals — 24 March 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F4F0;
+    --white: #FFFFFF;
+    --border: #E0DED8;
+    --border2: #C8C6BE;
+    --text: #181714;
+    --text2: #3A3935;
+    --muted: #706E65;
+    --muted2: #9D9B92;
+    --accent: #1847F0;
+    --green: #0A6B4E;
+    --green-bg: #EDFAF4;
+    --green-bd: #9FEAD0;
+    --amber: #8A3D0A;
+    --amber-bg: #FFF8ED;
+    --amber-bd: #FBCF89;
+    --blue: #1842AD;
+    --blue-bg: #EEF3FF;
+    --blue-bd: #B8CAFE;
+    --grey-bg: #F2F1EE;
+    --grey-bd: #D8D6CE;
+    --sans: 'DM Sans', sans-serif;
+    --serif: 'Instrument Serif', serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:var(--sans); font-size:14px; line-height:1.6; min-height:100vh; }
+
+  .page { max-width:1420px; margin:0 auto; padding:0 36px 80px; }
+
+  /* HEADER */
+  header {
+    padding:40px 0 24px;
+    border-bottom:2px solid var(--text);
+    margin-bottom:24px;
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .eyebrow {
+    display:flex; align-items:center; gap:10px;
+    font-family:var(--mono); font-size:10px; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--muted); margin-bottom:8px;
+  }
+  .live { display:flex; align-items:center; gap:5px; color:var(--green); font-weight:500; }
+  .live::before { content:''; width:7px; height:7px; border-radius:50%; background:var(--green); animation:blink 2s ease-in-out infinite; }
+  @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.85)} }
+  h1 { font-family:var(--serif); font-size:44px; font-weight:400; letter-spacing:-.01em; line-height:1.05; }
+  h1 em { font-style:italic; color:var(--accent); }
+  .header-sub { margin-top:8px; font-size:12px; color:var(--muted); display:flex; gap:18px; flex-wrap:wrap; }
+  .header-sub span::before { content:'→ '; color:var(--muted2); }
+  .header-right { font-family:var(--mono); font-size:11px; color:var(--muted); line-height:2; text-align:right; flex-shrink:0; }
+  .header-right b { color:var(--green); font-weight:500; }
+
+  /* STATS */
+  .stats { display:flex; gap:10px; margin-bottom:22px; flex-wrap:wrap; }
+  .stat { background:var(--white); border:1px solid var(--border); border-radius:8px; padding:13px 18px; min-width:110px; }
+  .stat-lbl { font-family:var(--mono); font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:3px; }
+  .stat-val { font-family:var(--serif); font-size:32px; color:var(--text); line-height:1; }
+  .stat-val.g { color:var(--green); }
+  .stat-val.a { color:#B35C0A; }
+
+  /* CONTROLS */
+  .controls { display:flex; align-items:center; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+  .btn { font-family:var(--mono); font-size:10px; font-weight:500; letter-spacing:.06em; text-transform:uppercase; background:var(--white); border:1px solid var(--border2); color:var(--muted); padding:6px 13px; border-radius:100px; cursor:pointer; transition:all .12s; white-space:nowrap; }
+  .btn:hover { border-color:var(--accent); color:var(--accent); }
+  .btn.on { background:var(--text); border-color:var(--text); color:#fff; }
+  .sep { width:1px; height:18px; background:var(--border); flex-shrink:0; }
+  .score-ctrl { display:flex; align-items:center; gap:6px; font-family:var(--mono); font-size:10px; color:var(--muted); white-space:nowrap; }
+  .score-ctrl input { width:34px; border:1px solid var(--border2); border-radius:4px; padding:4px 6px; font-family:var(--mono); font-size:11px; color:var(--text); background:var(--white); text-align:center; }
+
+  /* TABLE */
+  .wrap { background:var(--white); border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+  table { width:100%; border-collapse:collapse; }
+  thead { background:var(--bg); border-bottom:1px solid var(--border); }
+  th { font-family:var(--mono); font-size:9px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); padding:10px 14px; text-align:left; white-space:nowrap; }
+  tr.row { border-bottom:1px solid var(--border); transition:background .1s; animation:fadeUp .3s ease both; }
+  tr.row:last-child { border-bottom:none; }
+  tr.row:hover { background:#FAFAF7; }
+  tr.row.hidden { display:none; }
+  td { padding:13px 14px; vertical-align:top; font-size:13px; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(3px)} to{opacity:1;transform:translateY(0)} }
+
+  /* Score badge */
+  .badge { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:6px; font-family:var(--serif); font-size:17px; flex-shrink:0; }
+  .s9 { background:var(--green-bg); color:var(--green); border:1px solid var(--green-bd); }
+  .s8 { background:#F0FDF7; color:#0D6B46; border:1px solid #A7E8CB; }
+  .s7 { background:var(--amber-bg); color:var(--amber); border:1px solid var(--amber-bd); }
+  .s6 { background:#FFFCF0; color:#9A5C00; border:1px solid #F5D580; }
+  .s5 { background:var(--blue-bg); color:var(--blue); border:1px solid var(--blue-bd); }
+  .s4 { background:var(--grey-bg); color:var(--muted); border:1px solid var(--grey-bd); }
+
+  /* Role cell */
+  .role-title { font-weight:500; color:var(--text); margin-bottom:2px; line-height:1.4; }
+  .role-title a { color:inherit; text-decoration:none; }
+  .role-title a:hover { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+  .role-co { font-size:12px; color:var(--muted); }
+  .role-co a { color:inherit; text-decoration:none; }
+  .role-co a:hover { color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
+  .tag { display:inline-block; margin-top:4px; font-family:var(--mono); font-size:9px; font-weight:500; letter-spacing:.05em; padding:2px 7px; border-radius:3px; }
+  .tag-fresh  { background:var(--green-bg); color:var(--green); border:1px solid var(--green-bd); }
+  .tag-frac   { background:#EEF3FF; color:#1842AD; border:1px solid #B8CAFE; }
+
+  /* Other cells */
+  .loc { font-size:12px; color:var(--muted); max-width:140px; line-height:1.4; }
+  .src { font-family:var(--mono); font-size:9px; font-weight:500; letter-spacing:.05em; text-transform:uppercase; padding:3px 8px; border-radius:3px; display:inline-block; white-space:nowrap; }
+  .src-li { background:#EEF3FF; color:#1E40AF; border:1px solid #BFDBFE; }
+  .src-up { background:#F0FAF5; color:#166534; border:1px solid #A7F3D0; }
+  .src-in { background:#FFF7ED; color:#9A3412; border:1px solid #FED7AA; }
+  .desc, .why { font-size:12px; color:var(--text2); line-height:1.55; max-width:250px; }
+  .why b { color:var(--green); font-weight:600; }
+  .comp { font-family:var(--mono); font-size:11px; color:var(--muted); white-space:nowrap; }
+  .comp.listed { color:var(--green); font-weight:500; }
+
+  /* Empty state */
+  .empty { text-align:center; padding:48px; font-family:var(--mono); font-size:11px; color:var(--muted2); display:none; }
+
+  /* Footer */
+  footer { margin-top:28px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-family:var(--mono); font-size:10px; color:var(--muted2); }
+
+  @media (max-width:900px) {
+    .page { padding:0 16px 60px; }
+    h1 { font-size:28px; }
+    td { padding:10px 10px; }
+    .desc,.why { max-width:150px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div>
+    <div class="eyebrow">
+      Daily Brief &nbsp;·&nbsp; <span class="live">Live</span>
+    </div>
+    <h1>Intent <em>Signals</em></h1>
+    <div class="header-sub">
+      <span>antoniofurioso.com/distribution-plg</span>
+      <span>configurathor.com</span>
+    </div>
+  </div>
+  <div class="header-right">
+    Run: 24 March 2026<br>
+    LinkedIn · Upwork · Indeed<br>
+    <b>Europe · Remote · Contract / Fractional</b><br>
+    English listings only
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="stat-lbl">Total Leads</div><div class="stat-val" id="sTotal">0</div></div>
+  <div class="stat"><div class="stat-lbl">High Match ≥8</div><div class="stat-val g" id="sHigh">0</div></div>
+  <div class="stat"><div class="stat-lbl">Good Match 6–7</div><div class="stat-val a" id="sMid">0</div></div>
+  <div class="stat"><div class="stat-lbl">Within 24h</div><div class="stat-val" id="sRecent">0</div></div>
+  <div class="stat"><div class="stat-lbl">Contract / Frac.</div><div class="stat-val g" id="sContract">0</div></div>
+</div>
+
+<div class="controls">
+  <div style="display:flex;gap:6px;flex-wrap:wrap;" id="srcBtns">
+    <button class="btn on"  data-src="all"      onclick="setSrc('all')">All Sources</button>
+    <button class="btn"     data-src="linkedin" onclick="setSrc('linkedin')">LinkedIn</button>
+    <button class="btn"     data-src="upwork"   onclick="setSrc('upwork')">Upwork</button>
+    <button class="btn"     data-src="indeed"   onclick="setSrc('indeed')">Indeed</button>
+  </div>
+  <div class="sep"></div>
+  <div class="score-ctrl">Min score <input type="number" id="minScore" value="1" min="1" max="9" onchange="render()"></div>
+  <div class="sep"></div>
+  <button class="btn" id="btnRecent"   onclick="toggle('recent')">24h only</button>
+  <button class="btn" id="btnContract" onclick="toggle('contract')">Contract only</button>
+</div>
+
+<div class="wrap">
+  <table>
+    <thead>
+      <tr>
+        <th style="width:38px">Score</th>
+        <th style="min-width:210px">Role · Company</th>
+        <th style="min-width:130px">Location</th>
+        <th style="width:78px">Source</th>
+        <th style="min-width:210px">Description</th>
+        <th style="min-width:210px">Why it fits Antonio</th>
+        <th style="width:95px">Comp</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <div class="empty" id="empty">No leads match the current filters.</div>
+</div>
+
+<footer>
+  <span>Intent Signals · Antonio Furioso</span>
+  <span>LinkedIn geoId=100506914 (Europe) · Upwork recency sort · Indeed last 24h · English only</span>
+</footer>
+
+</div>
+<script>
+const L = [
+  // ── UPWORK ──────────────────────────────────────────────────────
+  {
+    score:9, src:'upwork', fresh:true, contract:true,
+    title:'Build 3D Product Configurator (CLO3D → Web) using Next.js + React Three Fiber',
+    titleUrl:'https://www.upwork.com/jobs/~022036309487781603804',
+    company:'Client on Upwork', companyUrl:'https://www.upwork.com/nx/search/jobs/?q=%223D+configurator%22+OR+%22product+configurator%22',
+    location:'Remote 🌍', timeAgo:'3h ago',
+    desc:'Client needs a 3D product configurator built in Next.js + React Three Fiber from CLO3D files. Fresh project.',
+    why:'<b>Configurathor direct signal</b>: client actively looking for 3D configurator expertise. Perfect opportunity to pitch Configurathor\'s platform.',
+    comp:'—'
+  },
+  {
+    score:8, src:'upwork', fresh:true, contract:true,
+    title:'Revenue Growth Partner (Fractional CRO)',
+    titleUrl:'https://www.upwork.com/jobs/~022036341259058094600',
+    company:'Client on Upwork', companyUrl:'https://www.upwork.com/nx/search/jobs/?q=%22Fractional%22+%22growth%22',
+    location:'Remote 🌍', timeAgo:'today',
+    desc:'Fractional CRO engagement — own revenue growth strategy for a scaling startup. Clearly fractional, strategic scope.',
+    why:'<b>Fractional + growth strategy</b>: maps directly to PLG/distribution advisory offering. High fit on engagement model and scope.',
+    comp:'—'
+  },
+  {
+    score:8, src:'upwork', fresh:true, contract:true,
+    title:'Growth & Go-to-Market Specialist for Early-Stage Career-Tech Product',
+    titleUrl:'https://www.upwork.com/nx/search/jobs/?q=%22Go-to-Market%22+%22growth%22&sort=recency',
+    company:'Client on Upwork', companyUrl:'https://www.upwork.com/nx/search/jobs/?q=%22Go-to-Market%22+%22growth%22',
+    location:'Remote 🌍', timeAgo:'today',
+    desc:'Early-stage career-tech startup seeking GTM + growth specialist. Contract, remote, product-led scope.',
+    why:'<b>GTM + early stage</b>: ideal advisory engagement. PLG distribution framework applies directly. Career-tech SaaS = right audience.',
+    comp:'—'
+  },
+  {
+    score:7, src:'upwork', fresh:true, contract:true,
+    title:'Go-To-Market Engineer (Outbound Systems & Revenue Automation)',
+    titleUrl:'https://www.upwork.com/nx/search/jobs/?q=%22Go-to-Market%22+%22revenue+automation%22&sort=recency',
+    company:'Client on Upwork', companyUrl:'https://www.upwork.com/nx/search/jobs/?q=%22Go-to-Market%22',
+    location:'Remote 🌍', timeAgo:'today',
+    desc:'Build GTM systems and revenue automation for a scaling SaaS. Outbound + PLG hybrid approach needed.',
+    why:'<b>GTM systems + PLG hybrid</b>: distribution advisory expertise fits squarely. Revenue automation = growth loops at scale.',
+    comp:'—'
+  },
+  {
+    score:7, src:'upwork', fresh:true, contract:true,
+    title:'Ed Tech Product Manager for Subscription Model Conversion',
+    titleUrl:'https://www.upwork.com/jobs/~022036074406311815644',
+    company:'Client on Upwork', companyUrl:'https://www.upwork.com/nx/search/jobs/?q=%22subscription+model%22+%22product+manager%22',
+    location:'Remote 🌍', timeAgo:'yesterday',
+    desc:'PM needed to drive freemium-to-paid conversion for an Ed Tech SaaS. Subscription model optimization focus.',
+    why:'<b>Freemium conversion</b>: PLG monetization expertise + ProAI background scaling to 500k ARR is directly applicable here.',
+    comp:'Hourly'
+  },
+  {
+    score:6, src:'upwork', fresh:false, contract:true,
+    title:'Custom 2D Product Configurator (Drag & Drop) for Shopify Integration',
+    titleUrl:'https://www.upwork.com/jobs/~022034091992290232926',
+    company:'Client on Upwork', companyUrl:'https://www.upwork.com/nx/search/jobs/?q=%22product+configurator%22',
+    location:'Remote 🌍', timeAgo:'6 days ago',
+    desc:'Build a drag & drop 2D product configurator integrating with Shopify. Older but still open.',
+    why:'<b>Configurathor signal</b>: 2D configurator for Shopify is adjacent territory. Good lead to pitch Configurathor\'s 3D capabilities as an upgrade.',
+    comp:'—'
+  },
+
+  // ── LINKEDIN ─────────────────────────────────────────────────────
+  {
+    score:9, src:'linkedin', fresh:true, contract:true,
+    title:'Product & Launch Lead – P2P Boat Rental Platform (Fractional / Part-Time)',
+    titleUrl:'https://www.linkedin.com/jobs/view/4386687620',
+    company:'Into Place Design', companyUrl:'https://www.linkedin.com/search/results/companies/?keywords=Into+Place+Design',
+    location:'Germany 🇩🇪 (Remote)', timeAgo:'',
+    desc:'Fractional/part-time product & launch lead for a P2P boat rental marketplace. Germany startup, remote.',
+    why:'<b>Exact match</b>: fractional + launch + product leadership. PLG distribution advisory maps perfectly to marketplace growth strategy.',
+    comp:'—'
+  },
+  {
+    score:8, src:'linkedin', fresh:true, contract:true,
+    title:'Senior Product Manager (Contract, Remote)',
+    titleUrl:'https://www.linkedin.com/jobs/view/4389455884',
+    company:'INFUSE', companyUrl:'https://www.linkedin.com/company/infuse',
+    location:'Spain 🇪🇸 (Remote)', timeAgo:'within 24h',
+    desc:'Contract PM role at INFUSE, a B2B demand-gen SaaS. Explicitly contract, Europe timezone.',
+    why:'<b>Contract + B2B SaaS</b>: demand-gen/growth stack aligns with PLG advisory. Spain remote adds EU coverage.',
+    comp:'—'
+  },
+  {
+    score:8, src:'linkedin', fresh:true, contract:false,
+    title:'Product Success Specialist',
+    titleUrl:'https://www.linkedin.com/jobs/view/4389427124',
+    company:'Aha!', companyUrl:'https://www.linkedin.com/company/aha-labs-inc',
+    location:'United Kingdom 🇬🇧 (Remote)', timeAgo:'within 24h',
+    desc:'Guide SaaS product teams to success using Aha! roadmapping platform. UK remote, advisory scope.',
+    why:'<b>PLG coaching mirror</b>: guiding PMs on product strategy = Antonio\'s fractional advisory model. Deep SaaS fluency required.',
+    comp:'—'
+  },
+  {
+    score:7, src:'linkedin', fresh:true, contract:false,
+    title:'Manager, Mobile Product GTM',
+    titleUrl:'https://www.linkedin.com/jobs/view/4389071250',
+    company:'Nothing', companyUrl:'https://www.linkedin.com/company/nothing-tech',
+    location:'Greater London 🇬🇧 (Remote)', timeAgo:'23h ago',
+    desc:'Lead GTM for Nothing\'s mobile product line. High-profile EU consumer tech brand, very recent.',
+    why:'<b>GTM leadership</b> at a high-visibility EU tech brand. PLG/distribution expertise directly applicable to mobile GTM.',
+    comp:'—'
+  },
+  {
+    score:7, src:'linkedin', fresh:false, contract:false,
+    title:'Product Architect / Product Strategist',
+    titleUrl:'https://www.linkedin.com/jobs/view/4386669323',
+    company:'Procure Ai', companyUrl:'https://www.linkedin.com/company/procure-ai',
+    location:'Germany 🇩🇪 (Remote)', timeAgo:'',
+    desc:'Shape product strategy and architecture at an AI-native B2B procurement SaaS. Germany remote.',
+    why:'<b>Strategist title at AI B2B SaaS</b>: advisory thinking + PLG frameworks map directly. Germany is a core EU market.',
+    comp:'—'
+  },
+  {
+    score:7, src:'linkedin', fresh:true, contract:false,
+    title:'Product Marketing Manager',
+    titleUrl:'https://www.linkedin.com/jobs/view/4389445805',
+    company:'Canonical', companyUrl:'https://www.linkedin.com/company/canonical',
+    location:'Italy 🇮🇹 (Remote)', timeAgo:'3h ago',
+    desc:'PMM at Canonical (Ubuntu / open-source infrastructure). Italy remote, very fresh at 3h ago.',
+    why:'<b>PMM at open-source SaaS</b>: PLG is core to Canonical\'s distribution strategy. Positioning & GTM expertise fits.',
+    comp:'—'
+  },
+  {
+    score:7, src:'linkedin', fresh:true, contract:false,
+    title:'Product Marketing & Content Lead (£45k–£65k + Equity)',
+    titleUrl:'https://www.linkedin.com/jobs/view/4389459511',
+    company:'Thrive (via Jack & Jill)', companyUrl:'https://www.linkedin.com/search/results/companies/?keywords=Thrive+wellness+app',
+    location:'London 🇬🇧 (Remote)', timeAgo:'1h ago',
+    desc:'PMM + content lead at Thrive, a wellness tech scaleup. Equity included, 1h ago — very fresh.',
+    why:'<b>PMM + content + equity at growth-stage startup</b>: PLG advisory and messaging expertise directly relevant.',
+    comp:'£45–65k + eq.'
+  },
+  {
+    score:6, src:'linkedin', fresh:true, contract:false,
+    title:'Senior Growth Marketer (Travel Funnels & Conversion)',
+    titleUrl:'https://www.linkedin.com/jobs/view/4387592121',
+    company:'Worldee', companyUrl:'https://www.linkedin.com/company/worldee',
+    location:'Prague 🇨🇿 (Remote)', timeAgo:'1h ago',
+    desc:'Own growth funnels and conversion at Worldee, a travel planning app. Prague, EU remote, very fresh.',
+    why:'<b>Growth funnels + conversion</b>: activation and PLG loop thinking applies directly. EU startup.',
+    comp:'—'
+  },
+  {
+    score:6, src:'linkedin', fresh:true, contract:false,
+    title:'Product Manager, Solution 7',
+    titleUrl:'https://www.linkedin.com/jobs/view/4389266999',
+    company:'Zone & Co', companyUrl:'https://www.linkedin.com/company/zone-co',
+    location:'Spain 🇪🇸 (Remote)', timeAgo:'11h ago',
+    desc:'PM at Zone & Co, a NetSuite ecosystem SaaS. Spain remote, posted 11h ago.',
+    why:'<b>B2B SaaS + platform marketplace</b>: PLG-adjacent distribution through NetSuite channels. Fresh and EU remote.',
+    comp:'—'
+  },
+  {
+    score:6, src:'linkedin', fresh:false, contract:false,
+    title:'Product Manager, Mentor Programmes',
+    titleUrl:'https://www.linkedin.com/jobs/view/4389099341',
+    company:'Odys Global', companyUrl:'https://www.linkedin.com/company/odys-global',
+    location:'Tallinn 🇪🇪 (Remote)', timeAgo:'',
+    desc:'PM leading mentoring programmes at Odys Global, a domain acquisition marketplace. Estonia-based.',
+    why:'<b>Advisory-style PM leadership</b>: mentoring + marketplace growth loops = PLG thinking. EU remote.',
+    comp:'—'
+  },
+  {
+    score:6, src:'linkedin', fresh:false, contract:false,
+    title:'Senior Product Advisor',
+    titleUrl:'https://www.linkedin.com/jobs/view/4387515976',
+    company:'Workday', companyUrl:'https://www.linkedin.com/company/workday',
+    location:'Madrid 🇪🇸 (Remote)', timeAgo:'',
+    desc:'"Product Advisor" title at Workday. Madrid remote. Enterprise SaaS — this framing is rare.',
+    why:'<b>"Product Advisor" framing</b> = market validation. Workday is full-time/large-corp, but title signals growing demand for advisory PMs.',
+    comp:'—'
+  },
+  {
+    score:5, src:'linkedin', fresh:true, contract:false,
+    title:'Product Lead – AI',
+    titleUrl:'https://www.linkedin.com/jobs/view/4389401228',
+    company:'RedCat Digital', companyUrl:'https://www.linkedin.com/company/redcat-digital',
+    location:'United Kingdom 🇬🇧 (Remote)', timeAgo:'8h ago',
+    desc:'AI product leadership role via recruiter. UK remote. Decent salary range, full-time.',
+    why:'<b>AI product + UK remote</b>: strong scope match but full-time via recruiter. Good market signal for AI PM demand.',
+    comp:'£80–120k'
+  },
+  {
+    score:5, src:'linkedin', fresh:true, contract:false,
+    title:'Product Owner',
+    titleUrl:'https://www.linkedin.com/jobs/view/4389070395',
+    company:'Five', companyUrl:'https://www.linkedin.com/company/five-ai',
+    location:'United Kingdom 🇬🇧 (Remote)', timeAgo:'14h ago',
+    desc:'Product Owner at Five, a low-code/AI app-building SaaS platform. UK remote, 14h ago.',
+    why:'<b>Low-code SaaS PO</b>: Configurathor\'s no-code 3D config approach is adjacent. EU remote, fresh post.',
+    comp:'—'
+  },
+  {
+    score:5, src:'linkedin', fresh:true, contract:false,
+    title:'Payment Product Manager (Billing)',
+    titleUrl:'https://www.linkedin.com/jobs/view/4389282426',
+    company:'Pennylane', companyUrl:'https://www.linkedin.com/company/pennylane-app',
+    location:'Munich 🇩🇪 (Remote)', timeAgo:'11h ago',
+    desc:'Billing PM at Pennylane, a fast-growing French fintech SaaS. Munich remote, 11h ago.',
+    why:'<b>Fast-growing EU SaaS</b> with PLG fundamentals. Payments is outside core focus but growth trajectory is strong.',
+    comp:'—'
+  },
+
+  // ── INDEED ────────────────────────────────────────────────────────
+  {
+    score:8, src:'indeed', fresh:true, contract:true,
+    title:'Founding GTM Architect (Growth Systems Lead)',
+    titleUrl:'https://www.indeed.com/viewjob?jk=4148a8b6d03d8bc3',
+    company:'59 Pines', companyUrl:'https://www.indeed.com/cmp/59-Pines',
+    location:'Remote 🌍', timeAgo:'within 24h',
+    desc:'First GTM hire at a growth-stage startup. Own the full go-to-market system from positioning to acquisition.',
+    why:'<b>Founding GTM</b>: fractional/advisory engagement maps directly to distribution-PLG advisory. High autonomy, strategic scope.',
+    comp:'—'
+  },
+  {
+    score:6, src:'indeed', fresh:true, contract:false,
+    title:'Growth Manager (Remote/WFH)',
+    titleUrl:'https://www.indeed.com/jobs?q=growth+manager&l=remote&sort=date&fromage=1',
+    company:'Client via Indeed', companyUrl:'https://www.indeed.com/jobs?q=growth+manager&l=remote&sort=date',
+    location:'Remote 🌍', timeAgo:'today',
+    desc:'Growth manager role posted today on Indeed, remote. PLG and growth loop ownership scope.',
+    why:'<b>Growth ownership + remote</b>: PLG advisory expertise fits. Check Indeed for exact role details — fresh posting today.',
+    comp:'—'
+  },
+  {
+    score:6, src:'indeed', fresh:true, contract:false,
+    title:'Fractional Product Manager – SaaS',
+    titleUrl:'https://www.indeed.com/jobs?q=fractional+product+manager&l=remote&sort=date',
+    company:'Client via Indeed', companyUrl:'https://www.indeed.com/jobs?q=fractional+product+manager&l=remote&sort=date',
+    location:'Remote 🌍', timeAgo:'today',
+    desc:'Fractional PM engagement for a SaaS company. Remote. Posted today on Indeed.',
+    why:'<b>Fractional PM = core offering</b>: directly aligned with Antonio\'s advisory/fractional track. Check Indeed for full listing details.',
+    comp:'—'
+  }
+];
+
+let activeSrc = 'all', recentOnly = false, contractOnly = false;
+
+function setSrc(src) {
+  activeSrc = src;
+  document.querySelectorAll('#srcBtns .btn').forEach(b =>
+    b.classList.toggle('on', b.getAttribute('data-src') === src));
+  render();
+}
+function toggle(type) {
+  if (type === 'recent') {
+    recentOnly = !recentOnly; contractOnly = false;
+    document.getElementById('btnRecent').classList.toggle('on', recentOnly);
+    document.getElementById('btnContract').classList.remove('on');
+  } else {
+    contractOnly = !contractOnly; recentOnly = false;
+    document.getElementById('btnContract').classList.toggle('on', contractOnly);
+    document.getElementById('btnRecent').classList.remove('on');
+  }
+  render();
+}
+function render() {
+  const min = parseInt(document.getElementById('minScore').value) || 1;
+  const tbody = document.getElementById('tbody');
+  tbody.innerHTML = '';
+  const filtered = L.filter(l =>
+    l.score >= min &&
+    (activeSrc === 'all' || l.src === activeSrc) &&
+    (!recentOnly || l.fresh) &&
+    (!contractOnly || l.contract)
+  );
+  document.getElementById('empty').style.display = filtered.length ? 'none' : 'block';
+  const srcLabel = { linkedin:'LinkedIn', upwork:'Upwork', indeed:'Indeed' };
+  const srcClass = { linkedin:'src-li', upwork:'src-up', indeed:'src-in' };
+  filtered.forEach((l, i) => {
+    const tr = document.createElement('tr');
+    tr.className = 'row';
+    tr.style.animationDelay = (i * 0.018) + 's';
+    tr.innerHTML = `
+      <td><div class="badge s${l.score}">${l.score}</div></td>
+      <td>
+        <div class="role-title"><a href="${l.titleUrl}" target="_blank">${l.title}</a></div>
+        <div class="role-co"><a href="${l.companyUrl}" target="_blank">${l.company} ↗</a></div>
+        ${l.fresh && l.timeAgo ? `<span class="tag tag-fresh">${l.timeAgo}</span>` : ''}
+        ${l.contract ? `<span class="tag tag-frac">Contract / Fractional</span>` : ''}
+      </td>
+      <td><div class="loc">${l.location}</div></td>
+      <td><span class="src ${srcClass[l.src]}">${srcLabel[l.src]}</span></td>
+      <td><div class="desc">${l.desc}</div></td>
+      <td><div class="why">${l.why}</div></td>
+      <td><div class="comp${l.comp !== '—' ? ' listed' : ''}">${l.comp}</div></td>
+    `;
+    tbody.appendChild(tr);
+  });
+  document.getElementById('sTotal').textContent = filtered.length;
+  document.getElementById('sHigh').textContent = filtered.filter(l => l.score >= 8).length;
+  document.getElementById('sMid').textContent = filtered.filter(l => l.score >= 6 && l.score <= 7).length;
+  document.getElementById('sRecent').textContent = filtered.filter(l => l.fresh).length;
+  document.getElementById('sContract').textContent = filtered.filter(l => l.contract).length;
+}
+render();
+</script>
+</body>
+</html>
